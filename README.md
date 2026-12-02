@@ -1,25 +1,19 @@
 # Spadio: The Earth Information Jukebox
 
-**Hear a changing planet.** Spadio transforms NASA Earth Information Center (EIC) and Scientific Visualization Studio (SVS) imagery into real-time, deterministic, blind-and-low-vision-first sonifications directly in the browser.
+**Hear a changing planet.** Built for the 2026 NASA Space Apps Challenge by Team Smooth Butter, Spadio is an audio-first instrument that turns NASA Earth imagery into deterministic, real-time synthesized sound in the browser.
 
-👉 **Live Interactive App:** [https://prasiddhadshrestha.github.io/spadio/](https://prasiddhadshrestha.github.io/spadio/)  
-👉 **Project Repository:** [https://github.com/prasiddhadshrestha/spadio](https://github.com/prasiddhadshrestha/spadio)  
+* **Live Interactive App:** [https://prasiddhadshrestha.github.io/spadio/](https://prasiddhadshrestha.github.io/spadio/)
+* **3D Live Earth Twin:** [https://prasiddhadshrestha.github.io/spadio/live-earth/index.html](https://prasiddhadshrestha.github.io/spadio/live-earth/index.html)
 
 ---
 
-## Dual-Perspective Architecture
+## What It Is & Why It Works
 
-Spadio provides two integrated environments accessible via the header switcher:
+Going beyond narrating visual charts or letting AI invent audio, Spadio lets users directly hear planetary data patterns through three core architectural decisions:
 
-1. **2D SVS Laboratory Console (`/`)**:
-   - High-precision 48-band CRT spectrometer dedicated to Cartesian satellite data (Atmospheric Rivers, DYAMOND CO2 flux, Black Marble Night Lights, GEDI Forest Canopy).
-   - Real-time Web Audio DSP parameter mapping: luminance to volume, vertical latitude to quantized musical pitch (Pentatonic, Minor, Whole Tone).
-   - WCAG AAA high contrast (7:1 ratio) and full tactile keyboard navigation.
-
-2. **3D Live Earth Digital Twin (`/live-earth/index.html`)**:
-   - Interactive Three.js WebGL globe providing macro planetary context, atmospheric Fresnel glow, and real-time NASA precipitation (IMERG / SVS 4285).
-   - 2x2 station playlist grid with custom satellite image drag-and-drop upload.
-   - Internal 3D/2D projection toggle and spoken feature narration.
+1. **Deterministic Web Audio DSP:** An offscreen Canvas scans 48 spatial bands per frame directly in the browser, mapping pixel brightness to volume, vertical position to scale-quantized pitch (Pentatonic, Natural Minor, Whole Tone), and hue to oscillator timbre so every shift in sound reflects real pixel data.
+2. **Spatial Fidelity (2D vs. 3D Split):** Flat Cartesian datasets (CO2 plumes, forest canopy lidar, night lights, atmospheric rivers) stay on a calibrated **2D SVS Laboratory Console (`/`)** instead of warping onto a sphere, while the **Three.js 3D Live Earth globe (`/live-earth/index.html`)** handles global sea surface temperature and precipitation radar.
+3. **Production Resilience & Accessibility:** Powered by NASA GIBS endpoints supporting cross-origin access with environment-guarded routing for static GitHub Pages deployment, paired with 7:1 high contrast, spoken narration, and full keyboard navigation (`Space`, `[`/`]`, `1`-`5`, `H`, `L`, `?`).
 
 ---
 
