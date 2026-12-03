@@ -1,19 +1,19 @@
 # Spadio: The Earth Information Jukebox
 
-**Hear a changing planet.** Built for the 2026 NASA Space Apps Challenge by Team Smooth Butter, Spadio is an audio-first instrument that turns NASA Earth imagery into deterministic, real-time synthesized sound in the browser.
+**Hear a changing planet.** Built for the 2026 NASA Space Apps Challenge by Team Smooth Butter (Prasiddha Das Shrestha and Aoi), Spadio is a browser-based hackathon prototype that turns real NASA Earth imagery into live sound.
 
 * **Live Interactive App:** [https://prasiddhadshrestha.github.io/spadio/](https://prasiddhadshrestha.github.io/spadio/)
-* **3D Live Earth Twin:** [https://prasiddhadshrestha.github.io/spadio/live-earth/index.html](https://prasiddhadshrestha.github.io/spadio/live-earth/index.html)
+* **3D Live Earth View:** [https://prasiddhadshrestha.github.io/spadio/live-earth/index.html](https://prasiddhadshrestha.github.io/spadio/live-earth/index.html)
 
 ---
 
-## What It Is & Why It Works
+## What It Does
 
-Going beyond narrating visual charts or letting AI invent audio, Spadio lets users directly hear planetary data patterns through three core architectural decisions:
+Most Earth data is locked behind visual charts and maps. Spadio explores a simple idea: letting people listen to planetary data directly in the browser.
 
-1. **Deterministic Web Audio DSP:** An offscreen Canvas scans 48 spatial bands per frame directly in the browser, mapping pixel brightness to volume, vertical position to scale-quantized pitch (Pentatonic, Natural Minor, Whole Tone), and hue to oscillator timbre so every shift in sound reflects real pixel data.
-2. **Spatial Fidelity (2D vs. 3D Split):** Flat Cartesian datasets (CO2 plumes, forest canopy lidar, night lights, atmospheric rivers) stay on a calibrated **2D SVS Laboratory Console (`/`)** instead of warping onto a sphere, while the **Three.js 3D Live Earth globe (`/live-earth/index.html`)** handles global sea surface temperature and precipitation radar.
-3. **Production Resilience & Accessibility:** Powered by NASA GIBS endpoints supporting cross-origin access with environment-guarded routing for static GitHub Pages deployment, paired with 7:1 high contrast, spoken narration, and full keyboard navigation (`Space`, `[`/`]`, `1`-`5`, `H`, `L`, `?`).
+1. **Image-to-Sound Mapping:** Instead of letting AI invent audio, the browser reads actual NASA imagery and maps visual changes directly to sound (brightness to volume, vertical position to pitch, and color to tone).
+2. **2D and 3D Views:** Regional and flat NASA visualizations (CO2 plumes, forest canopy height, night lights, atmospheric rivers) stay in a 2D view (`/`) so they do not distort, while global maps (sea surface temperature and precipitation) are shown on a 3D globe (`/live-earth/index.html`).
+3. **Built for Accessibility:** Runs directly on GitHub Pages with high-contrast visuals, spoken narration, and full keyboard controls (`Space`, `[`/`]`, `1`-`5`, `H`, `L`, `?`).
 
 ---
 
@@ -25,23 +25,23 @@ npm run dev
 ```
 
 Visit:
-- `http://localhost:5173/` for the 2D SVS Console
-- `http://localhost:5173/live-earth/index.html` for 3D Live Earth
+- `http://localhost:5173/` for the 2D view
+- `http://localhost:5173/live-earth/index.html` for the 3D Earth view
 
-### Run Tests & Production Build
+### Tests & Build
 
 ```bash
-npm test        # Runs 15 unit tests across audio mapping & analysis
-npm run build   # Compiles unified multi-page production bundle into dist/
+npm test        # Runs unit tests for audio mapping and image analysis
+npm run build   # Builds the static site into dist/
 ```
 
 ---
 
-## Official NASA Datasets Integrated
+## NASA Datasets Used
 - **NASA SVS 13786**: Data Sonification Framework (Caldwell 73 reference)
-- **NASA SVS 5313**: Change in Night Lights 2012–2023 (Black Marble)
+- **NASA SVS 5313**: Change in Night Lights 2012-2023 (Black Marble)
 - **NASA SVS 5669**: GEOS Aerosols Simulation (Dust, Smoke, Sea Salt)
-- **NASA SVS 5011**: Lightning Events Detected from the ISS (2017–2023)
+- **NASA SVS 5011**: Lightning Events Detected from the ISS (2017-2023)
 - **NASA SVS 4950**: GEDI Global Forest Canopy Height
 - **NASA SVS 5196**: DYAMOND Global Carbon Dioxide Model
 - **NASA SVS 4960**: 3D View of an Atmospheric River
@@ -53,6 +53,5 @@ npm run build   # Compiles unified multi-page production bundle into dist/
 ---
 
 ## Team & Credits
-- **Team**: Smooth Butter (NASA International Space Apps Challenge 2026)
-- **Imagery & Visualizations**: NASA Scientific Visualization Studio (SVS) & Earth Information Center (EIC)
-- **Audio Engine**: W3C Web Audio API deterministic DSP (zero AI hallucinations at runtime)
+- **Team Smooth Butter:** Co-built by Prasiddha Das Shrestha and Aoi for the 2026 NASA International Space Apps Challenge.
+- **Imagery & Data:** NASA Scientific Visualization Studio (SVS), Earth Information Center (EIC), and NASA GIBS.
