@@ -97,7 +97,23 @@ const FALLBACK_REGIONS: HotspotRegion[] = [
   },
 ];
 
-const FALLBACK_DETAILS: Record<string, any> = {
+interface RegionDetail {
+  id: string;
+  name: string;
+  indicator: string;
+  unit: string;
+  narrative: string;
+  raw_val: number;
+  distress_score: number;
+  pitch_hz: number;
+  pulse_bpm: number;
+}
+
+const API_BASE =
+  (import.meta as unknown as { env?: Record<string, string | undefined> }).env?.VITE_API_URL ||
+  'http://localhost:8000';
+
+const FALLBACK_DETAILS: Record<string, RegionDetail> = {
   sea_surface_temp: {
     id: 'sea_surface_temp',
     name: 'Sea Surface Temperature',
@@ -203,7 +219,7 @@ export const App: React.FC = () => {
   const [regions, setRegions] = useState<HotspotRegion[]>(FALLBACK_REGIONS);
   const [selectedRegionId, setSelectedRegionId] = useState<string>('sea_surface_temp');
   const [volume, setVolume] = useState<number>(0.75);
-  const [regionDetail, setRegionDetail] = useState<any>(FALLBACK_DETAILS.sea_surface_temp);
+  const [regionDetail, setRegionDetail] = useState<RegionDetail>(FALLBACK_DETAILS.sea_surface_temp);
   const [autoSweep, setAutoSweep] = useState<boolean>(true);
 
   // Sonification & 3D Planet Scan Line State
@@ -265,7 +281,7 @@ export const App: React.FC = () => {
   // Load backend regions if running locally, otherwise use verified fallback regions
   useEffect(() => {
     if (!isLocalDev) return;
-    fetch('http://localhost:8000/api/regions')
+    fetch(`${API_BASE}/api/regions`)
       .then((res) => res.json())
       .then((data) => {
         if (Array.isArray(data) && data.length > 0) {
@@ -320,12 +336,12 @@ export const App: React.FC = () => {
 
       const endpoint =
         dataset === 'eyes_on_earth'
-          ? 'http://localhost:8000/api/nasa/eyes-on-earth/url'
+          ? `${API_BASE}/api/nasa/eyes-on-earth/url`
           : dataset === 'worldview_sst'
-          ? 'http://localhost:8000/api/nasa/worldview-sst/url'
+          ? `${API_BASE}/api/nasa/worldview-sst/url`
           : dataset === 'worldview_snow_rain'
-          ? 'http://localhost:8000/api/nasa/worldview-snow-rain/url'
-          : 'http://localhost:8000/api/nasa/precipitation/url';
+          ? `${API_BASE}/api/nasa/worldview-snow-rain/url`
+          : `${API_BASE}/api/nasa/precipitation/url`;
 
       fetch(endpoint)
         .then((res) => {
@@ -358,7 +374,7 @@ export const App: React.FC = () => {
               // If cross-origin image loading is restricted by remote CORS headers (e.g. SVS),
               // gracefully fall back to the backend proxy URL or bundled local asset
               const proxyUrl = data.fallback_url
-                ? `http://localhost:8000${data.fallback_url}`
+                ? `${API_BASE}${data.fallback_url}`
                 : fallbackTextureUrl;
               console.warn(
                 `Direct cross-origin fetch for ${dataset} restricted, falling back to proxy:`,
@@ -407,7 +423,7 @@ export const App: React.FC = () => {
       setRegionDetail(FALLBACK_DETAILS[selectedRegionId] || FALLBACK_DETAILS.current_snow_rain);
       return;
     }
-    fetch(`http://localhost:8000/api/region/${selectedRegionId}`)
+    fetch(`${API_BASE}/api/region/${selectedRegionId}`)
       .then((res) => {
         if (!res.ok) throw new Error('Not found');
         return res.json();

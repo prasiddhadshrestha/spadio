@@ -1,5 +1,8 @@
 # Spadio: The Earth Information Jukebox
 
+[![CI](https://github.com/prasiddhadshrestha/spadio/actions/workflows/ci.yml/badge.svg)](https://github.com/prasiddhadshrestha/spadio/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
 **Hear a changing planet.** Built for the 2026 NASA Space Apps Challenge by Team Smooth Butter (Prasiddha Das Shrestha and Aoi), Spadio is a browser-based hackathon prototype that turns real NASA Earth imagery into live sound.
 
 * **Live Interactive App:** [https://prasiddhadshrestha.github.io/spadio/](https://prasiddhadshrestha.github.io/spadio/)

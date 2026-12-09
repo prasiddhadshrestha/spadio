@@ -86,6 +86,15 @@ export class EarthAudioEngine {
     this.pulseLfoGain = null;
   }
 
+  public dispose(): void {
+    this.cleanupOscillators();
+    this.isPlaying = false;
+    if (this.ctx && this.ctx.state !== 'closed') {
+      void this.ctx.close();
+    }
+    this.ctx = null;
+  }
+
   public start(): void {
     if (!this.ctx) this.init();
     if (!this.ctx || !this.filterNode || !this.masterGain || !this.pulseVca) return;
